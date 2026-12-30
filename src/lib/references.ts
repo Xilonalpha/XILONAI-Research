@@ -1,0 +1,3 @@
+/** ISO 7064 MOD 11-2 checksum, not a proof of identity or ownership. */
+export function validOrcid(input:string){const v=input.trim().replace(/^https:\/\/orcid\.org\//i,'').toUpperCase();if(!/^\d{4}-\d{4}-\d{4}-\d{3}[\dX]$/.test(v))return null;const digits=v.replace(/-/g,'');let total=0;for(const digit of digits.slice(0,15))total=(total+Number(digit))*2;const check=(12-total%11)%11;return digits[15]===(check===10?'X':String(check))?v:null}
+export function validDoi(input:string){const v=input.trim().replace(/^https:\/\/doi\.org\//i,'');return /^10\.\d{4,9}\/[!-~]{1,250}$/.test(v)&&!/[<>"'\s]/.test(v)?v:null}

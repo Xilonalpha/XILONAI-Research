@@ -2,7 +2,7 @@ const {chromium}=require('playwright');const assert=require('node:assert/strict'
 (async()=>{const browser=await chromium.launch({executablePath:process.env.CHROMIUM_PATH||undefined,headless:true,args:['--no-sandbox']});
 const context=await browser.newContext({viewport:{width:390,height:844},acceptDownloads:true});const page=await context.newPage();const errors=[];const failures=[];const external=[];
 page.on('pageerror',e=>errors.push(String(e)));page.on('requestfailed',r=>failures.push(r.url()));page.on('request',r=>{if(!r.url().startsWith('http://127.0.0.1:8765/')&&!r.url().startsWith('blob:'))external.push(r.url())});
-await page.goto('http://127.0.0.1:8765/research/');await page.getByRole('heading',{name:'Laborator de lanțuri de adunare'}).waitFor();
+await page.goto('http://127.0.0.1:8765/research/#/classic');await page.getByRole('heading',{name:'Laborator de lanțuri de adunare'}).waitFor();
 await page.screenshot({path:'qa-mobile.png'});
 assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth),'mobile width');
 await page.locator('#atlas').getByRole('button',{name:'EN',exact:true}).click();assert.ok(await page.getByRole('heading',{name:'Research and projects'}).isVisible());

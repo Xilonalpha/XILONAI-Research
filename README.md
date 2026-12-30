@@ -1,43 +1,43 @@
-# XILONAI Research v0.3 — ULTIMATE FREE
+# XILONAI Research v0.4 — International research portal
 
-Portal științific static cumulativ: AI Studio (versiunea 2) + XILONAI Research v0.2.
-Nu folosește API comercial, cheie Gemini, server Express activ, Firebase, abonament ori fonturi externe. Ediție publică: detaliile editoriale, manuscrisele și corespondența sunt omise. GitHub Actions generează dist/.
+Independent research portfolio by Călin Zagor (XilonDev). Static, free-first, multilingual, and designed for reproducible experiments. The international portal defaults to English; Romanian and Italian are available. The original Romanian portal remains accessible at `#/classic`.
 
-## Funcții
-- Monografia și calculatoarele originale, cu explicații actualizate după selecția vârfurilor grafului.
-- Atlas de proiecte RO/EN/IT (numai atlasul; restul interfeței este în română).
-- Laborator IDDFS 2–255, Web Worker, anulare, CSV.
-- Bibliotecă locală IndexedDB, import/descarcă/șterge și căutare după metadate; nu extrage text PDF, nu execută Lean și nu validează științific documentele. Datele nu sunt criptate; orice script de aceeași origine poate accesa stocarea, iar curățarea browserului poate șterge documentele. Păstrează copii originale.
-- Studio video determinist: grafuri, lanțuri, imagini animate; 16:9 / 9:16; 6, 8, 15 secunde; exportul video este WebM ori MP4 după browser. Nu este AI generativă.
-- Manifest PWA și service worker cu cache de versiune. După prima vizită completă prin HTTPS sau localhost, aplicația poate funcționa offline. Instalarea efectivă pe diverse dispozitive depinde de browser.
+## Features
 
-## Local, fără instalare npm
-După npm ci și npm run build, directorul dist este compilat. Dacă ai Python 3, deschide un terminal în rădăcina proiectului și rulează:
-    python -m http.server 8080 --bind 127.0.0.1 --directory dist
-Deschide http://127.0.0.1:8080/ în browser. Nu deschide direct index.html cu file://.
+- Six public project presentations, source links, collaboration proposals and a public issue template. No payment account or sponsor integration is configured.
+- Experimental laboratory at `#/lab`: exact iterative-deepening search of increasing addition chains for targets 2–255, run in a cancellable Web Worker, with comparisons against binary construction and CSV, JSON, PDF and LaTeX export. JSON includes a SHA-256 digest of the serialized report data.
+- Certificate workbench at `#/certificates`: checks actual earlier-operand witnesses for strictly increasing chains, binary construction up to 256-bit targets, and vertex covers and matchings of concrete finite graphs. Equality of valid cover and matching sizes certifies minimum cardinality cover for that graph; a chain witness alone is not a minimality proof. No Lean compilation or general conjecture verification.
+- Research references: ORCID checksum and DOI lexical checks, resolver links and Zenodo entry point. These checks do not establish identity ownership, DOI existence, publication, or scholarly validity.
+- The original portal retains mathematics calculators and monograph, project atlas, local document library, video generation (deterministic scenes, not generative AI), installable PWA and offline functionality. The original library stores documents locally in IndexedDB without encryption: keep original copies and avoid highly sensitive content on shared browser profiles.
+- Static metadata, sitemap, robots.txt and bilingual/trilingual navigation. Search indexing and incoming collaboration are not guaranteed.
 
-## Dezvoltare
+No commercial AI API, Gemini key, paid server, Firebase, subscription, analytics or external font request is required. Public source does not contain private manuscripts or editorial correspondence.
+
+## Run locally
+
 Node.js 22+:
+
     npm ci --no-audit --no-fund
     npm test
     npm run lint
     npm run build
     npm run dev
-Dependențele sunt blocate în package-lock.json. Nu s-a efectuat un audit complet al vulnerabilităților.
 
-## Găzduire fără abonament în limitele gratuite
-După verificarea materialelor academice, creează un depozit public nou pe GitHub.
-Nu publica directorul legacy sau documente/corespondență privată. GitHub Pages: Settings → Pages → GitHub Actions, apoi rulează manual workflow-ul Build and publish research portal. Domeniul github.io este suficient. Nu activa servicii cu plată. Workflow-ul publică numai buildul static.
-Alternativ: orice gazdă statică gratuită care acceptă HTTPS.
+To serve the compiled site on Android/Termux with Python:
 
-## Validare executată
-- npm ci echivalent prin npm install cu generarea lockfile; lint TypeScript și build Vite trecute.
-- 3 teste Node trecute: 254 ținte, validitatea lanțurilor, limite de lungime, două minime cunoscute, export CSV, respingerea intervalelor invalide.
-- Chromium headless, viewport 390×844, deploy simulat la /research/: atlas EN/IT, absența overflow-ului orizontal, 254 rezultate prin Worker, export CSV, import/persistență/căutare document, export video vertical real, reload offline și calcul offline. Nicio cerere externă sau eroare JS în scenariul testat.
-- Scriptul QA este în qa/browser-smoke.cjs (necesită Playwright și Chromium separat; eventual CHROMIUM_PATH). Servește dist la http://127.0.0.1:8765/research/ și execută scriptul. Scriptul a rulat efectiv cu o distribuție Chromium disponibilă în mediul de test.
-- Android fizic și instalarea PWA din meniul browserului nu au fost testate.
-- Testele nu sunt certificat independent de optimalitate generală sau validare editorială.
+    python -m http.server 8080 --bind 127.0.0.1 --directory dist
 
-## Limite și confidențialitate
-Afirmațiile academice sunt preluate din proiectul original. Nu am verificat aici documentele, autorii, statutul editorial sau dreptul de a publica materiale ale colaboratorilor. Revizuiește-le înainte de publicare. Nu sunt incluse manuscrise reale sau certificate Lean nepublicate. Atlasul nu prezintă Urquhart în lipsa surselor verificate.
-Codul AI Studio cu Gemini este conservat ca text inactiv în legacy/ (ignorat de Git); nu este inclus în build.
+Open http://127.0.0.1:8080/ rather than using file://. PWA offline support is available after a complete visit and caching on localhost or HTTPS. Actual installation varies by browser.
+
+## Deployment
+
+The public GitHub Pages site uses the default github.io address. The Pages workflow builds only static output on pushes to main or manual dispatch. No custom domain or paid option is required within GitHub's free hosting limits.
+
+## Validation
+
+- TypeScript lint and Vite production build.
+- Eight Node tests covering exact-search range, witness validity, binary construction, graph cover/matching verification, reference syntax and exports.
+- Actual headless Chromium smoke test with a 390x844 viewport, languages EN/IT/RO, 254 results, four downloads, certificate cases, references, collaboration links, legacy route and offline calculation; no external requests or JS errors in the tested flows.
+- PDF parsed independently: six pages for the full-range experiment, including the final target 255. LaTeX was emitted and structure-tested, not compiled here.
+- Browser tests: install Playwright separately; serve dist under http://127.0.0.1:8765/research/ (or configure an equivalent local server). Run `node qa/international-smoke.cjs` and `node qa/browser-smoke.cjs`; optionally set CHROMIUM_PATH.
+- No physical Android installation test or full dependency security audit. Exports and original classic tools use their established language formats. No claim of independent academic review or verified scientific discovery.

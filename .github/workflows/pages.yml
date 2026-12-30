@@ -1,6 +1,11 @@
 name: Build and publish research portal
 on:
   workflow_dispatch:
+  push:
+    branches: [main]
+concurrency:
+  group: xilonai-pages
+  cancel-in-progress: false
 permissions:
   contents: read
   pages: write
